@@ -12,7 +12,7 @@
 - Uložení objednávky do MongoDB; cena se počítá na backendu podle aktuálních cen v databázi.
 - Aktualizace počtu prodaných kusů u produktů a řazení nejoblíbenějších produktů.
 - Stránka O nás s informacemi o studentském projektu a vloženou mapou školy.
-- Informační cookie lišta; potvrzení se ukládá do LocalStorage.
+- Informační cookie lišta; potvrzení se ukládá do LocalStorage (klíč `bytezone-cookie-ok`; po jeho smazání se lišta zobrazí znovu).
 
 ## Požadavky
 
@@ -37,7 +37,7 @@
    ```
 
 4. Ujisti se, že MongoDB běží.
-5. Vlož ukázkové produkty:
+5. Ukázkové produkty se při startu vloží samy, pokud je databáze prázdná. Ručně (smaže stávající produkty) je vložíš takto:
 
    ```bash
    npm run seed
@@ -86,18 +86,17 @@ Backend ověřuje formát údajů, existenci produktů a rozsah množství. Celk
 
 ## Úpravy před odevzdáním
 
-- V `public/about.html` nahraď `DOPLŇ JMÉNO` a `DOPLŇ TŘÍDU` vlastními údaji.
-- V tomto README doplň autora a skutečnou adresu GitHub repozitáře po jeho vytvoření.
+- Do ZIPu nepřikládej složku `node_modules` ani soubor `.env` (obsahuje přístupové údaje k databázi).
 - Pokud učitel požaduje vlastní produkty, uprav pole v `scripts/seed.js` a znovu spusť `npm run seed` (seed nejprve smaže stávající produkty v kolekci).
 
 ## Autor a GitHub
 
-- Autor: DOPLŇ JMÉNO
-- GitHub repozitář: DOPLŇ ODKAZ PO NAHRÁNÍ PROJEKTU
+- Autor: Matěj Mauer
+- GitHub repozitář: https://github.com/MatriXX01cz/bytezone-shop
 
 ## Využití AI
 
-Při tvorbě projektu byla využita generativní AI (ChatGPT) jako pomocný nástroj pro návrh struktury aplikace, přípravu ukázkového kódu, vysvětlení propojení Expressu s MongoDB a kontrolu základních částí projektu. Výsledný kód je nutné před odevzdáním projít, otestovat a upravit podle požadavků vyučujícího. AI nebyla použita jako náhrada porozumění projektu.
+Při tvorbě projektu byla využita generativní AI (ChatGPT) jako pomocný nástroj pro návrh struktury aplikace, přípravu ukázkového kódu, vysvětlení propojení Expressu s MongoDB a kontrolu základních částí projektu. Výsledný kód je nutné před odevzdáním projít, otestovat a upravit podle požadavků vyučujícího. AI nebyla použita jako náhrada porozumění projektu. Kontrolu kódu a opravy chyb (cookie lišta na všech stránkách, validace formuláře, chování košíku, ošetření chyb serveru) provedl AI asistent Claude (Anthropic).
 
 ## Poznámka k osobním údajům a cookies
 

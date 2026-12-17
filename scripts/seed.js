@@ -9,4 +9,5 @@ const products = [
  {name:'Gamepad Wireless',price:1190,category:'Ovladače',description:'Ergonomický bezdrátový ovladač s vibrační odezvou a pohodlným úchopem.',image:'https://images.unsplash.com/photo-1592840496694-26d035b52b48?w=900',orderCount:9},
  {name:'Podložka Desk XL',price:490,category:'Příslušenství',description:'Velká textilní podložka na stůl s protiskluzovou spodní stranou a obšitými okraji.',image:'https://images.unsplash.com/photo-1612198188060-c7c2a3b66eae?w=900',orderCount:6}
 ];
-(async()=>{try{await mongoose.connect(process.env.MONGODB_URI||'mongodb://127.0.0.1:27017/bytezone');await Product.deleteMany({});await Product.insertMany(products);console.log(`Vloženo ${products.length} produktů.`);}catch(e){console.error(e);}finally{await mongoose.disconnect();}})();
+module.exports=products;
+if(require.main===module)(async()=>{try{await mongoose.connect(process.env.MONGODB_URI||'mongodb://127.0.0.1:27017/bytezone');await Product.deleteMany({});await Product.insertMany(products);console.log(`Vloženo ${products.length} produktů.`);}catch(e){console.error(e);}finally{await mongoose.disconnect();}})();
